@@ -1,0 +1,46 @@
+{% extends "diary_base.html" %}
+{% block title %}{{ entry.date }} の日記{% endblock %}
+
+{% block content %}
+<div class="is-flex is-align-items-center mb-4" style="gap: 1rem;">
+    <h1 class="title is-4 mb-0">{{ entry.date }}</h1>
+    <span class="is-size-2">{{ mood_emoji[entry.mood] }}</span>
+</div>
+
+{# ── ガイド質問 ── #}
+<div class="card mb-4">
+    <div class="card-content">
+        <p class="has-text-grey is-size-7 mb-1">{{ entry.question1 }}</p>
+        {% if entry.answer1 %}
+        <p style="white-space: pre-wrap; line-height: 1.8;">{{ entry.answer1 }}</p>
+        {% else %}
+        <p class="has-text-grey is-italic is-size-7">（回答なし）</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-content">
+        <p class="has-text-grey is-size-7 mb-1">{{ entry.question2 }}</p>
+        {% if entry.answer2 %}
+        <p style="white-space: pre-wrap; line-height: 1.8;">{{ entry.answer2 }}</p>
+        {% else %}
+        <p class="has-text-grey is-italic is-size-7">（回答なし）</p>
+        {% endif %}
+    </div>
+</div>
+
+{# ── 自由記述 ── #}
+{% if entry.free_text %}
+<div class="card mb-4">
+    <div class="card-content">
+        <p class="has-text-grey is-size-7 mb-1">自由記述</p>
+        <p style="white-space: pre-wrap; line-height: 1.8;">{{ entry.free_text }}</p>
+    </div>
+</div>
+{% endif %}
+
+<div class="mt-4">
+    <a href="/" class="button is-light">← カレンダーに戻る</a>
+</div>
+{% endblock %}

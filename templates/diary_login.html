@@ -1,0 +1,44 @@
+{% extends "diary_base.html" %}
+{% block title %}ログイン{% endblock %}
+
+{% block content %}
+<div class="columns is-centered">
+    <div class="column is-5">
+        <h1 class="title is-4 has-text-centered">📔 ひとこと日和</h1>
+        <p class="subtitle is-6 has-text-centered">ログイン</p>
+
+        {% if error %}
+        <div class="notification is-danger is-light">{{ error }}</div>
+        {% endif %}
+
+        <div class="card">
+            <div class="card-content">
+                <form action="/login" method="POST">
+                    <div class="field">
+                        <label class="label" for="email">メールアドレス</label>
+                        <div class="control">
+                            <input id="email" class="input" type="email" name="email"
+                                   placeholder="your@example.com" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label" for="password">パスワード</label>
+                        <div class="control">
+                            <input id="password" class="input" type="password" name="password"
+                                   placeholder="パスワード" required>
+                        </div>
+                    </div>
+                    <div class="field mt-4">
+                        <button class="button is-dark is-fullwidth">ログイン</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <p class="has-text-centered mt-4 is-size-7">
+            アカウントをお持ちでない方は
+            <a href="/register">新規登録</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

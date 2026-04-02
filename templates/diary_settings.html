@@ -1,0 +1,90 @@
+{% extends "diary_base.html" %}
+{% block title %}設定{% endblock %}
+
+{% block content %}
+<h1 class="title is-4">⚙️ 設定</h1>
+
+{% if success %}
+<div class="notification is-success is-light">設定を保存しました</div>
+{% endif %}
+
+{% if error %}
+<div class="notification is-danger is-light">{{ error }}</div>
+{% endif %}
+
+<div class="card">
+    <div class="card-content">
+        <form action="/settings" method="POST">
+
+            {# ── メールアドレス ── #}
+            <div class="field">
+                <label class="label" for="email">メールアドレス</label>
+                <div class="control">
+                    <input id="email" class="input" type="email" name="email"
+                           value="{{ user.email }}" required>
+                </div>
+                <p class="help">リマインド通知もこのアドレスに送られます</p>
+            </div>
+
+            <hr>
+
+            {# ── パスワード変更 ── #}
+            <p class="label">パスワード変更</p>
+            <p class="is-size-7 has-text-grey mb-3">変更しない場合は新しいパスワードを空欄のままにしてください</p>
+
+            <div class="field">
+                <label class="label" for="new_password">新しいパスワード</label>
+                <div class="control">
+                    <input id="new_password" class="input" type="password" name="new_password"
+                           placeholder="6文字以上（変更しない場合は空欄）">
+                </div>
+            </div>
+
+            <hr>
+
+            {# ── リマインド通知時刻 ── #}
+            <p class="label">リマインド通知時刻</p>
+            <p class="is-size-7 has-text-grey mb-3">
+                毎日この時刻に、まだ日記を書いていない場合だけ通知します
+            </p>
+            <div class="is-flex is-align-items-center" style="gap: 0.5rem;">
+                <div class="select">
+                    <select name="remind_hour">
+                        {% for h in range(24) %}
+                        <option value="{{ h }}"
+                            {% if h == user.remind_hour %}selected{% endif %}>
+                            {{ "%02d"|format(h) }}時
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="select">
+                    <select name="remind_minute">
+                        {% for m in [0, 15, 30, 45] %}
+                        <option value="{{ m }}"
+                            {% if m == user.remind_minute %}selected{% endif %}>
+                            {{ "%02d"|format(m) }}分
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <hr>
+
+            {# ── 現在のパスワード確認 ── #}
+            <div class="field">
+                <label class="label" for="cur_password">現在のパスワード（変更を保存するために必要）</label>
+                <div class="control">
+                    <input id="cur_password" class="input" type="password" name="cur_password"
+                           placeholder="現在のパスワードを入力" required>
+                </div>
+            </div>
+
+            <div class="field mt-4">
+                <button class="button is-dark">保存する</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

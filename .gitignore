@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.db
+*.json
+*.ics
+.env
+.pytest_cache/

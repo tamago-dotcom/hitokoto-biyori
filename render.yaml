@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: hitokoto-biyori
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn diary:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: 465
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: APP_URL
+        sync: false
+    disk:
+      name: diary-data
+      mountPath: /opt/render/project/src
+      sizeGB: 1

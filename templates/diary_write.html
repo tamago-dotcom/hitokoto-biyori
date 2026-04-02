@@ -1,0 +1,82 @@
+{% extends "diary_base.html" %}
+{% block title %}今日の日記{% endblock %}
+
+{% block content %}
+<h1 class="title is-4">✏️ 今日の日記 <span class="is-size-6 has-text-grey">{{ today }}</span></h1>
+
+{% if error %}
+<div class="notification is-danger is-light">{{ error }}</div>
+{% endif %}
+
+<form action="/write" method="POST">
+
+    {# ── 気分メーター ── #}
+    <div class="card mb-4">
+        <div class="card-content">
+            <p class="label mb-3">今日の気分は？（必須）</p>
+            <div class="is-flex" style="gap: 1rem; flex-wrap: wrap;">
+                {% for val, emoji in mood_emoji.items() %}
+                <label style="cursor: pointer; text-align: center;">
+                    <input type="radio" name="mood" value="{{ val }}"
+                           style="display: none;"
+                           class="mood-radio"
+                           {% if entry and entry.mood == val %}checked{% endif %}>
+                    <div class="mood-btn is-size-2 p-2"
+                         style="border: 3px solid transparent; border-radius: 12px; transition: border-color 0.15s;">
+                        {{ emoji }}
+                    </div>
+                    <div class="is-size-7 has-text-grey">{{ val }}</div>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    {# ── ガイド質問（ポジティブ） ── #}
+    <div class="card mb-4">
+        <div class="card-content">
+            <p class="label">{{ q1 }}</p>
+            <p class="is-size-7 has-text-grey mb-2">空欄でもOKです</p>
+            <textarea class="textarea" name="answer1" rows="3"
+                      placeholder="自由に書いてください...">{{ (entry.answer1 if entry and entry.answer1) or '' }}</textarea>
+        </div>
+    </div>
+
+    {# ── ガイド質問（ネガティブ） ── #}
+    <div class="card mb-4">
+        <div class="card-content">
+            <p class="label">{{ q2 }}</p>
+            <p class="is-size-7 has-text-grey mb-2">空欄でもOKです</p>
+            <textarea class="textarea" name="answer2" rows="3"
+                      placeholder="自由に書いてください...">{{ (entry.answer2 if entry and entry.answer2) or '' }}</textarea>
+        </div>
+    </div>
+
+    {# ── 自由記述 ── #}
+    <div class="card mb-4">
+        <div class="card-content">
+            <p class="label">その他、自由に（任意）</p>
+            <textarea class="textarea" name="free_text" rows="5"
+                      placeholder="今日あったことを自由に書いてください...">{{ (entry.free_text if entry and entry.free_text) or '' }}</textarea>
+        </div>
+    </div>
+
+    <div class="field">
+        <button class="button is-dark is-medium">保存する</button>
+        <a href="/" class="button is-light is-medium ml-2">キャンセル</a>
+    </div>
+
+</form>
+
+<script>
+// 選択した気分ボタンを強調する
+document.querySelectorAll('.mood-radio').forEach(radio => {
+    const btn = radio.nextElementSibling;
+    if (radio.checked) btn.style.borderColor = '#363636';
+    radio.addEventListener('change', () => {
+        document.querySelectorAll('.mood-btn').forEach(b => b.style.borderColor = 'transparent');
+        if (radio.checked) btn.style.borderColor = '#363636';
+    });
+});
+</script>
+{% endblock %}

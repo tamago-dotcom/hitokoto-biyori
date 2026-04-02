@@ -1,0 +1,72 @@
+{% extends "diary_base.html" %}
+{% block title %}{{ year }}年{{ month }}月{% endblock %}
+
+{% block content %}
+
+{# ── 連続記録バッジ ── #}
+<div class="is-flex is-align-items-center mb-4" style="gap: 1rem; flex-wrap: wrap;">
+    <div class="has-text-weight-bold is-size-5">
+        🔥 {{ streak }}日連続
+    </div>
+    {% for b in badges %}
+        {% if b == 3 %}
+        <span class="tag is-warning is-medium">🥉 3日達成</span>
+        {% elif b == 7 %}
+        <span class="tag is-info is-medium">🥈 7日達成</span>
+        {% elif b == 30 %}
+        <span class="tag is-success is-medium">🥇 30日達成</span>
+        {% endif %}
+    {% endfor %}
+</div>
+
+{# ── ヘッダ ── #}
+<div class="is-flex is-justify-content-space-between is-align-items-center mb-3">
+    <h1 class="title is-4 mb-0">{{ year }}年{{ month }}月</h1>
+    <div>
+        <a href="{{ prev_link }}" class="button is-small is-light">← 前月</a>
+        <a href="{{ next_link }}" class="button is-small is-light ml-1">翌月 →</a>
+    </div>
+</div>
+
+{# ── カレンダー ── #}
+<table class="table is-bordered is-fullwidth" style="table-layout: fixed;">
+    <thead>
+        <tr>
+            {% for name in weeknames %}
+            <th class="has-text-centered has-background-dark has-text-white"
+                style="width: 14%;">{{ name }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for cols in weeks %}
+        <tr>
+            {% for d in cols %}
+            {% set key = "{:4}-{:02}-{:02}".format(year, month, d) %}
+            <td style="vertical-align: top; height: 70px; padding: 6px;
+                {% if key == today %}background: #fffde7;{% endif %}">
+                {% if d %}
+                    <div class="is-size-7 has-text-weight-bold
+                        {% if key == today %}has-text-danger{% endif %}">
+                        {{ d }}
+                    </div>
+                    {% if key in mood_map %}
+                        <a href="/view/{{ key }}" class="is-size-4"
+                           title="{{ key }} の日記を見る">
+                            {{ mood_map[key] }}
+                        </a>
+                    {% elif key == today %}
+                        <a href="/write" class="is-size-7 has-text-grey">書く</a>
+                    {% endif %}
+                {% endif %}
+            </td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="mt-4">
+    <a href="/write" class="button is-dark">✏️ 今日の日記を書く</a>
+</div>
+{% endblock %}
